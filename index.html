@@ -259,7 +259,7 @@
       </div>
 
       <div class="horario-clases-box reveal">
-        <!-- Selector por día en móvil (empieza en Lunes) -->
+        <!-- Selector por día en móvil/tablet (empieza en Lunes) -->
         <div class="dias-selector" role="tablist" aria-label="Seleccionar día de clases dirigidas">
           <button type="button" class="dia-btn active" data-dia="lunes" role="tab" aria-selected="true">Lunes</button>
           <button type="button" class="dia-btn" data-dia="martes" role="tab" aria-selected="false">Martes</button>
@@ -269,7 +269,7 @@
         </div>
         <div class="dia-panel" id="panel-dia-clases"></div>
 
-        <!-- Cuadrícula completa de lunes a viernes en escritorio -->
+        <!-- Cuadrícula completa de lunes a viernes en escritorio ancho -->
         <div class="semana-grid">
           <div class="dia-col">
             <div class="dia-col-head">Lunes</div>
@@ -654,7 +654,7 @@
     if (window.innerWidth > 900) closeMenu();
   });
 
-  // 3. Selector de horario de clases dirigidas por día en móvil (empieza en Lunes)
+  // 3. Selector de horario de clases dirigidas por día en móvil/tablet (empieza en Lunes)
   const clasesPorDia = {
     lunes: [
       { hora: '09:30 – 10:30', nombre: 'Entrenamiento funcional', tipo: 'funcional' },

@@ -94,12 +94,18 @@
     <div class="wrap horarios-centrados">
       <div class="horarios-caja reveal">
         <h2>Horarios</h2>
-        <table>
-          <tr><td>Lunes a viernes</td><td>08:00 – 22:00</td></tr>
-          <tr><td>Sábados</td><td>09:00 – 14:00</td></tr>
+        <table class="tabla-horario-gym">
           <tr>
-            <td>Domingos y festivos<br><small style="color: var(--muted); font-weight: 400; font-size: 14px;">Algunos festivos abrimos: pasa por el gym o consulta horarios.</small></td>
-            <td>CERRADOS</td>
+            <td>Lunes a viernes</td>
+            <td class="hora-gym">08:00 – 22:00</td>
+          </tr>
+          <tr>
+            <td>Sábados</td>
+            <td class="hora-gym">09:00 – 14:00</td>
+          </tr>
+          <tr>
+            <td>Domingos y festivos<br><small class="nota-festivos">Algunos festivos abrimos: pasa por el gym o consulta horarios.</small></td>
+            <td class="hora-gym">CERRADOS</td>
           </tr>
         </table>
       </div>
@@ -242,7 +248,7 @@
     </div>
   </section>
 
-  <!-- SECCIÓN CLASES DIRIGIDAS Y HORARIO EN TABLA VISUAL -->
+  <!-- SECCIÓN CLASES DIRIGIDAS Y HORARIO POR DÍA -->
   <section id="clases" class="alt">
     <div class="wrap">
       <div class="clases-intro reveal">
@@ -252,64 +258,16 @@
         </div>
       </div>
 
-      <!-- Tabla visual directa de lunes a viernes -->
       <div class="horario-clases-box reveal">
-        <div class="tabla-scroll">
-          <table class="tabla-clases" id="tabla-horario-clases">
-            <thead>
-              <tr>
-                <th>Hora</th>
-                <th>Lunes</th>
-                <th>Martes</th>
-                <th>Miércoles</th>
-                <th>Jueves</th>
-                <th>Viernes</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="hora-col">08:30 – 09:30</td>
-                <td class="vacia">—</td>
-                <td><span class="clase-tag tag-fitness">Fitness class</span></td>
-                <td class="vacia">—</td>
-                <td><span class="clase-tag tag-fitness">Fitness class</span></td>
-                <td class="vacia">—</td>
-              </tr>
-              <tr>
-                <td class="hora-col">09:30 – 10:30</td>
-                <td><span class="clase-tag tag-funcional">Entrenamiento funcional</span></td>
-                <td><span class="clase-tag tag-ciclo">Ciclo Indoor</span></td>
-                <td><span class="clase-tag tag-funcional">Entrenamiento funcional</span></td>
-                <td><span class="clase-tag tag-ciclo">Ciclo Indoor</span></td>
-                <td><span class="clase-tag tag-funcional">Entrenamiento funcional</span></td>
-              </tr>
-              <tr>
-                <td class="hora-col">14:00 – 15:00</td>
-                <td><span class="clase-tag tag-funcional">Entrenamiento funcional</span></td>
-                <td><span class="clase-tag tag-ciclo">Ciclo Indoor</span></td>
-                <td><span class="clase-tag tag-funcional">Entrenamiento funcional</span></td>
-                <td><span class="clase-tag tag-funcional">Entrenamiento funcional</span></td>
-                <td class="vacia">—</td>
-              </tr>
-              <tr>
-                <td class="hora-col">19:30 – 20:30</td>
-                <td class="vacia">—</td>
-                <td><span class="clase-tag tag-fitness">Fitness class <small>19:30</small></span></td>
-                <td class="vacia">—</td>
-                <td><span class="clase-tag tag-fitness">Fitness class <small>19:30</small></span></td>
-                <td class="vacia">—</td>
-              </tr>
-              <tr>
-                <td class="hora-col">20:00 – 21:30</td>
-                <td><span class="clase-tag tag-fullbody">Full body <small>20:00</small></span></td>
-                <td><span class="clase-tag tag-ciclo">Ciclo Indoor <small>20:30</small></span></td>
-                <td><span class="clase-tag tag-fullbody">Full body <small>20:00</small></span></td>
-                <td><span class="clase-tag tag-ciclo">Ciclo Indoor <small>20:30</small></span></td>
-                <td class="vacia">—</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="dias-selector" role="tablist" aria-label="Seleccionar día de clases dirigidas">
+          <button type="button" class="dia-btn active" data-dia="lunes" role="tab" aria-selected="true">Lunes</button>
+          <button type="button" class="dia-btn" data-dia="martes" role="tab" aria-selected="false">Martes</button>
+          <button type="button" class="dia-btn" data-dia="miercoles" role="tab" aria-selected="false">Miércoles</button>
+          <button type="button" class="dia-btn" data-dia="jueves" role="tab" aria-selected="false">Jueves</button>
+          <button type="button" class="dia-btn" data-dia="viernes" role="tab" aria-selected="false">Viernes</button>
         </div>
+
+        <div class="dia-panel" id="panel-dia-clases"></div>
       </div>
 
       <!-- Explicación de las 4 clases dirigidas -->
@@ -359,8 +317,8 @@
   <section id="kickboxing" class="kick-section">
     <div class="kick-overlay"></div>
     <div class="wrap kick-wrap">
-      <div class="dos">
-        <div class="reveal">
+      <div class="kick-layout">
+        <div class="kick-info reveal">
           <span class="eyebrow">CLUB OFICIAL EN EUROGYM</span>
           <h2 style="margin-top: 12px; margin-bottom: 14px;">Kickboxing<br>Joson The Boxer</h2>
           <p class="kick-texto">Entrena kickboxing en nuestras instalaciones con <strong>Joson The Boxer</strong>, el <strong>único club de Avilés y Corvera reconocido por la Federación Asturiana y Española</strong> para la enseñanza oficial de kickboxing.</p>
@@ -595,7 +553,64 @@
     if (window.innerWidth > 900) closeMenu();
   });
 
-  // 3. Lightbox interactivo y zoom al hacer clic en todas las fotos
+  // 3. Selector de horario de clases dirigidas por día (empieza en Lunes)
+  const clasesPorDia = {
+    lunes: [
+      { hora: '09:30 – 10:30', nombre: 'Entrenamiento funcional', tipo: 'funcional' },
+      { hora: '14:00 – 15:00', nombre: 'Entrenamiento funcional', tipo: 'funcional' },
+      { hora: '20:00 – 21:30', nombre: 'Full body', detalle: '20:00', tipo: 'fullbody' }
+    ],
+    martes: [
+      { hora: '08:30 – 09:30', nombre: 'Fitness class', tipo: 'fitness' },
+      { hora: '09:30 – 10:30', nombre: 'Ciclo Indoor', tipo: 'ciclo' },
+      { hora: '14:00 – 15:00', nombre: 'Ciclo Indoor', tipo: 'ciclo' },
+      { hora: '19:30 – 20:30', nombre: 'Fitness class', detalle: '19:30', tipo: 'fitness' },
+      { hora: '20:00 – 21:30', nombre: 'Ciclo Indoor', detalle: '20:30', tipo: 'ciclo' }
+    ],
+    miercoles: [
+      { hora: '09:30 – 10:30', nombre: 'Entrenamiento funcional', tipo: 'funcional' },
+      { hora: '14:00 – 15:00', nombre: 'Entrenamiento funcional', tipo: 'funcional' },
+      { hora: '20:00 – 21:30', nombre: 'Full body', detalle: '20:00', tipo: 'fullbody' }
+    ],
+    jueves: [
+      { hora: '08:30 – 09:30', nombre: 'Fitness class', tipo: 'fitness' },
+      { hora: '09:30 – 10:30', nombre: 'Ciclo Indoor', tipo: 'ciclo' },
+      { hora: '14:00 – 15:00', nombre: 'Entrenamiento funcional', tipo: 'funcional' },
+      { hora: '19:30 – 20:30', nombre: 'Fitness class', detalle: '19:30', tipo: 'fitness' },
+      { hora: '20:00 – 21:30', nombre: 'Ciclo Indoor', detalle: '20:30', tipo: 'ciclo' }
+    ],
+    viernes: [
+      { hora: '09:30 – 10:30', nombre: 'Entrenamiento funcional', tipo: 'funcional' }
+    ]
+  };
+
+  const diaBtns = Array.from(document.querySelectorAll('.dia-btn'));
+  const panelDiaClases = document.getElementById('panel-dia-clases');
+
+  function renderDiaClases(dia) {
+    const lista = clasesPorDia[dia] || clasesPorDia.lunes;
+    panelDiaClases.innerHTML = lista.map(item => `
+      <div class="sesion-fila">
+        <span class="sesion-hora">${item.hora}</span>
+        <span class="clase-tag tag-${item.tipo}">${item.nombre}${item.detalle ? ` <small>${item.detalle}</small>` : ''}</span>
+      </div>
+    `).join('');
+  }
+
+  diaBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      diaBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      renderDiaClases(btn.dataset.dia);
+    });
+  });
+
+  renderDiaClases('lunes');
+
+  // 4. Lightbox interactivo y zoom al hacer clic en todas las fotos
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lb-img');
   const allFotos = Array.from(document.querySelectorAll('.foto img'));
@@ -656,7 +671,7 @@
     }
   });
 
-  // 4. Banner de cookies y modal de Aviso legal / Privacidad
+  // 5. Banner de cookies y modal de Aviso legal / Privacidad
   const cookieBanner = document.getElementById('cookie-banner');
   const cookieAccept = document.getElementById('cookie-accept');
   const legalModal = document.getElementById('legal-modal');
@@ -696,7 +711,7 @@
     if (e.target === legalModal) legalModal.close();
   });
 
-  // 5. Animación suave de aparición al hacer scroll
+  // 6. Animación suave de aparición al hacer scroll
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {

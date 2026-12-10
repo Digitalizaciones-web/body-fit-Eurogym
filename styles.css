@@ -210,7 +210,7 @@ nav a:hover {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* HERO CON GIF DE FONDO (OSCURO ARRIBA Y NÍTIDO EN LA SALA/LOGO) */
+/* HERO CON GIF DE FONDO (OSCURO SUAVE ARRIBA Y CLARO EN EL GIF) */
 .hero-gif {
   position: relative;
   min-height: calc(88svh - 60px);
@@ -219,7 +219,7 @@ nav a:hover {
   background-color: #10161D;
   background-image: url('img/gifGimnasio.gif');
   background-size: cover;
-  background-position: center 72%;
+  background-position: center 70%;
   background-repeat: no-repeat;
   color: #EEF0EC;
   overflow: hidden;
@@ -232,16 +232,16 @@ nav a:hover {
   background:
     linear-gradient(
       180deg,
-      rgba(10, 14, 19, 0.88) 0%,
-      rgba(10, 14, 19, 0.42) 32%,
-      rgba(10, 14, 19, 0.25) 72%,
-      rgba(10, 14, 19, 0.48) 100%
+      rgba(10, 14, 19, 0.72) 0%,
+      rgba(10, 14, 19, 0.25) 30%,
+      rgba(10, 14, 19, 0.14) 72%,
+      rgba(10, 14, 19, 0.34) 100%
     ),
     linear-gradient(
       95deg,
-      rgba(10, 14, 19, 0.72) 0%,
-      rgba(10, 14, 19, 0.28) 55%,
-      rgba(10, 14, 19, 0.14) 100%
+      rgba(10, 14, 19, 0.56) 0%,
+      rgba(10, 14, 19, 0.16) 55%,
+      rgba(10, 14, 19, 0.08) 100%
     );
   z-index: 1;
 }
@@ -633,11 +633,16 @@ h2 {
   margin-bottom: 18px;
 }
 
-/* Cuadrícula completa L-V en escritorio */
+/* Escritorio ancho: cuadrícula L-V; selector por día oculto */
 .semana-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 12px;
+}
+
+.dias-selector,
+.dia-panel {
+  display: none;
 }
 
 .dia-col {
@@ -680,12 +685,6 @@ h2 {
   font: 700 13.5px/1.2 'Barlow Condensed', sans-serif;
   letter-spacing: .03em;
   color: var(--muted);
-}
-
-/* Selector por día en móvil (oculto en escritorio) */
-.dias-selector,
-.dia-panel {
-  display: none;
 }
 
 .clase-tag {
@@ -1273,7 +1272,7 @@ footer .wrap {
   transform: translateY(0);
 }
 
-/* MEDIA QUERIES: TABLET Y MÓVIL (<= 900px) -> MENÚ HAMBURGUESA */
+/* MEDIA QUERIES: TABLET Y MÓVIL (<= 900px) -> MENÚ HAMBURGUESA + CLASES POR DÍA */
 @media (max-width: 900px) {
   .menu-btn {
     display: flex;
@@ -1324,7 +1323,7 @@ footer .wrap {
     gap: 24px;
   }
 
-  /* En móvil: foto de Kickboxing arriba y justo debajo los 2 días de prueba gratis */
+  /* En móvil/tablet: foto de Kickboxing arriba y justo debajo los 2 días de prueba gratis */
   .kick-galeria {
     order: -1;
   }
@@ -1361,6 +1360,62 @@ footer .wrap {
   .tienda-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  /* Clases dirigidas: ocultamos la cuadrícula semanal y mostramos solo el día seleccionado (empieza en Lunes) */
+  .semana-grid {
+    display: none;
+  }
+
+  .dias-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .dia-btn {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 6px 11px;
+    font: 600 14px/1 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    cursor: pointer;
+  }
+
+  .dia-btn.active {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+  }
+
+  .dia-panel {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    padding: 4px 12px;
+    border-top: 2px solid var(--ink);
+  }
+
+  .sesion-fila {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sesion-fila:last-child {
+    border-bottom: none;
+  }
+
+  .sesion-fila .sesion-hora {
+    font-size: 14px;
+    min-width: 88px;
+    color: var(--steel);
+  }
 }
 
 /* MEDIA QUERIES: MÓVIL (<= 700px) */
@@ -1390,7 +1445,7 @@ footer .wrap {
     font-size: 15px;
   }
 
-  /* En móvil: título arriba con degradado oscuro y logo central del GIF libre abajo */
+  /* En móvil: título arriba con degradado suave y logo central del GIF libre abajo */
   .hero-gif {
     align-items: flex-start;
     min-height: calc(84svh - 60px);
@@ -1403,10 +1458,10 @@ footer .wrap {
     background:
       linear-gradient(
         180deg,
-        rgba(10, 14, 19, 0.94) 0%,
-        rgba(10, 14, 19, 0.84) 44%,
-        rgba(10, 14, 19, 0.14) 64%,
-        rgba(10, 14, 19, 0.28) 100%
+        rgba(10, 14, 19, 0.82) 0%,
+        rgba(10, 14, 19, 0.56) 44%,
+        rgba(10, 14, 19, 0.08) 64%,
+        rgba(10, 14, 19, 0.18) 100%
       );
   }
 
@@ -1514,59 +1569,8 @@ footer .wrap {
     min-height: 155px;
   }
 
-  /* En móvil: pestañas por día (empieza en Lunes) y filas juntas sin hueco raro */
-  .semana-grid {
-    display: none;
-  }
-
-  .dias-selector {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-
-  .dia-btn {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    padding: 6px 11px;
-    font: 600 14px/1 'Barlow Condensed', sans-serif;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    cursor: pointer;
-  }
-
-  .dia-btn.active {
-    background: var(--accent);
-    color: var(--on-accent);
-    border-color: var(--accent);
-  }
-
-  .dia-panel {
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    padding: 6px 12px;
-    border-top: 2px solid var(--ink);
-  }
-
-  .sesion-fila {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .sesion-fila:last-child {
-    border-bottom: none;
-  }
-
-  .sesion-fila .sesion-hora {
-    font-size: 14px;
-    min-width: 88px;
+  .horario-clases-box {
+    padding: 14px;
   }
 
   .clase-tag {

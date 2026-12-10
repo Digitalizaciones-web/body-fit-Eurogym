@@ -1382,10 +1382,12 @@ footer .wrap {
   }
 
   .dia-btn {
+    flex: 1 1 auto;
+    text-align: center;
     background: var(--surface);
     border: 1px solid var(--line);
     color: var(--ink);
-    padding: 6px 11px;
+    padding: 7px 10px;
     font: 600 14px/1 'Barlow Condensed', sans-serif;
     text-transform: uppercase;
     letter-spacing: .04em;

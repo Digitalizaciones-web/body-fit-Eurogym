@@ -873,6 +873,11 @@ h2 {
   background: #000000;
 }
 
+/* En escritorio el cartel va en .kick-galeria; en móvil/tablet va justo encima de los 2 días de prueba */
+.kick-cartel-movil {
+  display: none;
+}
+
 /* SECCIÓN TIENDA */
 .tienda-grid {
   display: grid;
@@ -1323,14 +1328,17 @@ footer .wrap {
     gap: 24px;
   }
 
-  /* En móvil/tablet: foto de Kickboxing arriba y justo debajo los 2 días de prueba gratis */
+  /* En móvil/tablet: ocultamos el cartel lateral y mostramos el cartel justo encima de los 2 días de prueba */
   .kick-galeria {
-    order: -1;
+    display: none;
   }
 
-  .kick-cartel {
+  .kick-cartel-movil {
+    display: flex;
+    width: 100%;
     height: 220px;
     min-height: 200px;
+    margin: 16px 0;
   }
 
   .act {
@@ -1382,6 +1390,12 @@ footer .wrap {
     text-transform: uppercase;
     letter-spacing: .04em;
     cursor: pointer;
+  }
+
+  /* Viernes ocupa toda la franja inferior para que no quede hueco vacío */
+  .dia-btn-viernes {
+    flex: 1 0 100%;
+    text-align: center;
   }
 
   .dia-btn.active {

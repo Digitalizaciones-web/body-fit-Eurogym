@@ -260,9 +260,52 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Body-Fit Eurogym · Avilés, Asturias</span>
-    <span>Aviso legal y privacidad</span>
+    <div class="footer-legal-links">
+      <button type="button" class="legal-link" data-open-legal="aviso">Aviso legal</button>
+      <span>|</span>
+      <button type="button" class="legal-link" data-open-legal="privacidad">Política de privacidad</button>
+    </div>
   </div>
 </footer>
+
+<!-- BANNER DE COOKIES INFERIOR -->
+<div id="cookie-banner" class="cookie-banner" role="region" aria-label="Aviso de cookies" hidden>
+  <div class="wrap cookie-inner">
+    <p class="cookie-texto">
+      Las cookies y el almacenamiento local nos permiten ofrecer una mejor experiencia de navegación y recordar tus preferencias. Si continúas usando el sitio o pulsas aceptar, consideramos que aceptas su uso. Puedes consultar más detalles en nuestra
+      <button type="button" class="cookie-link" data-open-legal="privacidad">política de privacidad</button>.
+    </p>
+    <div class="cookie-acciones">
+      <button id="cookie-accept" type="button" class="btn btn-sm p">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE AVISO LEGAL Y PRIVACIDAD -->
+<dialog id="legal-modal" class="legal-modal" aria-labelledby="legal-modal-title">
+  <div class="legal-modal-box">
+    <div class="legal-modal-head">
+      <h2 id="legal-modal-title">Aviso legal y privacidad</h2>
+      <button id="legal-close" type="button" class="legal-close" aria-label="Cerrar ventana legal">×</button>
+    </div>
+    <div class="legal-modal-tabs" role="tablist">
+      <button type="button" class="legal-tab active" data-tab="aviso">Aviso legal</button>
+      <button type="button" class="legal-tab" data-tab="privacidad">Política de privacidad</button>
+    </div>
+    <div id="legal-content-aviso" class="legal-panel active">
+      <p><strong>Titular del desarrollo y gestión web:</strong> digitalizacioneswebPD.</p>
+      <p><strong>Finalidad del sitio:</strong> Sitio web informativo sobre las instalaciones, horarios, actividades y ubicación de <strong>Body-Fit Eurogym</strong> en Calle de José Manuel Pedregal 16, 33401, Avilés (Asturias).</p>
+      <p><strong>Propiedad intelectual:</strong> El diseño, estructura y código pertenecen a <strong>digitalizacioneswebPD</strong>. El nombre comercial, logotipo, fotografías y datos del centro corresponden a <strong>Body-Fit Eurogym</strong> o a sus respectivos titulares. Queda prohibida su reproducción no autorizada.</p>
+      <p class="legal-micro">Responsable web: digitalizacioneswebPD · Contacto: <a href="mailto:digitalizacioneswebpd@gmail.com">digitalizacioneswebpd@gmail.com</a></p>
+    </div>
+    <div id="legal-content-privacidad" class="legal-panel">
+      <p><strong>Normativa aplicable:</strong> Conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), te informamos sobre el tratamiento de datos en este sitio web.</p>
+      <p><strong>Datos y finalidad:</strong> Esta página no utiliza formularios de captura de datos ni crea perfiles comerciales. Si contactas por correo electrónico, teléfono, WhatsApp o redes sociales, los datos se tratarán únicamente para atender tu consulta.</p>
+      <p><strong>Cookies y almacenamiento local:</strong> Se emplea almacenamiento local básico del navegador para recordar preferencias (como el tema claro/oscuro o la aceptación del aviso de cookies) y enlaces a servicios externos (Google Maps, Instagram, Facebook).</p>
+      <p class="legal-micro">Derechos RGPD / LOPDGDD (acceso, rectificación, supresión, limitación u oposición): <a href="mailto:digitalizacioneswebpd@gmail.com">digitalizacioneswebpd@gmail.com</a></p>
+    </div>
+  </div>
+</dialog>
 
 <!-- VISOR LIGHTBOX PARA AMPLIAR FOTOS -->
 <dialog id="lightbox" class="lightbox" aria-label="Visor de imágenes">
@@ -369,16 +412,57 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (!lightbox.open) return;
-    if (e.key === 'Escape') {
-      resetZoom();
-      lightbox.close();
+    if (lightbox.open) {
+      if (e.key === 'Escape') {
+        resetZoom();
+        lightbox.close();
+      }
+      if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
     }
-    if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
-    if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
   });
 
-  // 4. Animación suave de aparición al hacer scroll
+  // 4. Banner de cookies y modal de Aviso legal / Privacidad
+  const cookieBanner = document.getElementById('cookie-banner');
+  const cookieAccept = document.getElementById('cookie-accept');
+  const legalModal = document.getElementById('legal-modal');
+  const legalClose = document.getElementById('legal-close');
+  const legalTabs = Array.from(document.querySelectorAll('.legal-tab'));
+  const panelAviso = document.getElementById('legal-content-aviso');
+  const panelPrivacidad = document.getElementById('legal-content-privacidad');
+
+  if (!localStorage.getItem('eurogym-cookies-accepted')) {
+    cookieBanner.hidden = false;
+  }
+
+  cookieAccept.addEventListener('click', () => {
+    localStorage.setItem('eurogym-cookies-accepted', '1');
+    cookieBanner.hidden = true;
+  });
+
+  function setLegalTab(tabName) {
+    legalTabs.forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
+    panelAviso.classList.toggle('active', tabName === 'aviso');
+    panelPrivacidad.classList.toggle('active', tabName === 'privacidad');
+  }
+
+  document.querySelectorAll('[data-open-legal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setLegalTab(btn.dataset.openLegal || 'aviso');
+      if (!legalModal.open) legalModal.showModal();
+    });
+  });
+
+  legalTabs.forEach(tab => {
+    tab.addEventListener('click', () => setLegalTab(tab.dataset.tab));
+  });
+
+  legalClose.addEventListener('click', () => legalModal.close());
+  legalModal.addEventListener('click', (e) => {
+    if (e.target === legalModal) legalModal.close();
+  });
+
+  // 5. Animación suave de aparición al hacer scroll
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {

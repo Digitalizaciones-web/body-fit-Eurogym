@@ -210,16 +210,16 @@ nav a:hover {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* HERO CON GIF DE FONDO */
+/* HERO CON GIF DE FONDO (OSCURO ARRIBA Y SIN TECHO MARCADO) */
 .hero-gif {
   position: relative;
   min-height: calc(88svh - 60px);
   display: flex;
   align-items: center;
-  background-color: #10161D;
+  background-color: #0b0f14;
   background-image: url('img/gifGimnasio.gif');
   background-size: cover;
-  background-position: center;
+  background-position: center 75%;
   background-repeat: no-repeat;
   color: #EEF0EC;
   overflow: hidden;
@@ -229,12 +229,20 @@ nav a:hover {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    95deg,
-    rgba(16, 22, 29, 0.88) 0%,
-    rgba(16, 22, 29, 0.65) 55%,
-    rgba(16, 22, 29, 0.35) 100%
-  );
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 14, 19, 0.94) 0%,
+      rgba(10, 14, 19, 0.72) 32%,
+      rgba(10, 14, 19, 0.58) 70%,
+      rgba(10, 14, 19, 0.76) 100%
+    ),
+    linear-gradient(
+      95deg,
+      rgba(10, 14, 19, 0.86) 0%,
+      rgba(10, 14, 19, 0.52) 55%,
+      rgba(10, 14, 19, 0.35) 100%
+    );
   z-index: 1;
 }
 
@@ -260,7 +268,7 @@ nav a:hover {
 .hero-gif h1 {
   font-size: clamp(68px, 11.5vw, 152px);
   color: #FFFFFF;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
 }
 
 .hero-gif p {
@@ -620,65 +628,70 @@ h2 {
 .horario-clases-box {
   background: var(--bg);
   border: 1px solid var(--line);
-  padding: 14px 16px;
+  padding: 18px 20px;
   margin-bottom: 18px;
 }
 
-.tabla-scroll {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+.dias-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
-.tabla-clases {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14.5px;
-  min-width: 560px;
-}
-
-.tabla-clases th {
-  text-align: left;
-  padding: 8px 8px;
-  font: 800 15px/1.1 'Barlow Condensed', sans-serif;
+.dia-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 7px 14px;
+  font: 600 15px/1 'Barlow Condensed', sans-serif;
   text-transform: uppercase;
   letter-spacing: .05em;
-  border-bottom: 2px solid var(--ink);
-  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
 
-.tabla-clases td {
-  padding: 7px 8px;
+.dia-btn:hover {
+  border-color: var(--ink);
+}
+
+.dia-btn.active {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.dia-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.sesion-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
   border-bottom: 1px solid var(--line);
-  text-align: left;
-  font-weight: 500;
-  vertical-align: middle;
 }
 
-.tabla-clases td:last-child {
-  text-align: left;
-  font-weight: 500;
+.sesion-fila:last-child {
+  border-bottom: none;
 }
 
-.tabla-clases .hora-col {
-  font: 700 14.5px/1.2 'Barlow Condensed', sans-serif;
-  letter-spacing: .03em;
+.sesion-hora {
+  font: 700 16px/1.2 'Barlow Condensed', sans-serif;
+  letter-spacing: .04em;
   color: var(--steel);
   white-space: nowrap;
-  width: 108px;
-}
-
-.tabla-clases .vacia {
-  color: var(--muted);
-  opacity: .55;
 }
 
 .clase-tag {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  font: 600 13.5px/1.15 'Barlow Condensed', sans-serif;
+  gap: 6px;
+  padding: 5px 10px;
+  font: 600 14.5px/1.15 'Barlow Condensed', sans-serif;
   text-transform: uppercase;
   letter-spacing: .03em;
   border-left: 3px solid currentColor;
@@ -687,7 +700,7 @@ h2 {
 }
 
 .clase-tag small {
-  font-size: 11.5px;
+  font-size: 12px;
   opacity: .85;
 }
 
@@ -789,6 +802,13 @@ h2 {
 .kick-wrap {
   position: relative;
   z-index: 2;
+}
+
+.kick-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
 }
 
 .kick-section h2 {
@@ -953,20 +973,27 @@ h2 {
   background: var(--surface);
 }
 
-table {
+.tabla-horario-gym {
   width: 100%;
   border-collapse: collapse;
   font-size: 18px;
 }
 
-td {
+.tabla-horario-gym td {
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 
-td:last-child {
+.tabla-horario-gym td.hora-gym {
   text-align: right;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.nota-festivos {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 14px;
 }
 
 .dato {
@@ -1294,9 +1321,20 @@ footer .wrap {
     padding: 52px 0;
   }
 
-  .dos {
+  .dos,
+  .kick-layout {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
+  }
+
+  /* En móvil: foto de Kickboxing arriba y justo debajo los 2 días de prueba gratis */
+  .kick-galeria {
+    order: -1;
+  }
+
+  .kick-cartel {
+    height: 220px;
+    min-height: 200px;
   }
 
   .act {
@@ -1353,6 +1391,22 @@ footer .wrap {
     width: 32px;
     height: 32px;
     font-size: 15px;
+  }
+
+  .hero-gif {
+    background-position: center 80%;
+  }
+
+  .tabla-horario-gym {
+    font-size: 15.5px;
+  }
+
+  .tabla-horario-gym td {
+    padding: 11px 0;
+  }
+
+  .nota-festivos {
+    font-size: 12.5px;
   }
 
   .band {
@@ -1434,22 +1488,30 @@ footer .wrap {
   }
 
   .horario-clases-box {
-    padding: 10px 12px;
+    padding: 14px;
   }
 
-  .tabla-clases {
-    min-width: 500px;
+  .dias-selector {
+    gap: 6px;
+  }
+
+  .dia-btn {
+    padding: 6px 10px;
     font-size: 13.5px;
   }
 
-  .tabla-clases th,
-  .tabla-clases td {
-    padding: 6px 6px;
+  .sesion-fila {
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .sesion-hora {
+    font-size: 14.5px;
   }
 
   .clase-tag {
-    padding: 3px 6px;
-    font-size: 12px;
+    padding: 4px 8px;
+    font-size: 13px;
   }
 
   .clases-info-grid {
@@ -1459,11 +1521,6 @@ footer .wrap {
 
   .clase-info-card {
     padding: 14px 16px;
-  }
-
-  .kick-cartel {
-    height: 240px;
-    min-height: 220px;
   }
 
   .tienda-foto {

@@ -210,16 +210,16 @@ nav a:hover {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* HERO CON GIF DE FONDO (OSCURO ARRIBA Y SIN TECHO MARCADO) */
+/* HERO CON GIF DE FONDO (OSCURO ARRIBA Y NÍTIDO EN LA SALA/LOGO) */
 .hero-gif {
   position: relative;
   min-height: calc(88svh - 60px);
   display: flex;
   align-items: center;
-  background-color: #0b0f14;
+  background-color: #10161D;
   background-image: url('img/gifGimnasio.gif');
   background-size: cover;
-  background-position: center 75%;
+  background-position: center 72%;
   background-repeat: no-repeat;
   color: #EEF0EC;
   overflow: hidden;
@@ -232,16 +232,16 @@ nav a:hover {
   background:
     linear-gradient(
       180deg,
-      rgba(10, 14, 19, 0.94) 0%,
-      rgba(10, 14, 19, 0.72) 32%,
-      rgba(10, 14, 19, 0.58) 70%,
-      rgba(10, 14, 19, 0.76) 100%
+      rgba(10, 14, 19, 0.88) 0%,
+      rgba(10, 14, 19, 0.42) 32%,
+      rgba(10, 14, 19, 0.25) 72%,
+      rgba(10, 14, 19, 0.48) 100%
     ),
     linear-gradient(
       95deg,
-      rgba(10, 14, 19, 0.86) 0%,
-      rgba(10, 14, 19, 0.52) 55%,
-      rgba(10, 14, 19, 0.35) 100%
+      rgba(10, 14, 19, 0.72) 0%,
+      rgba(10, 14, 19, 0.28) 55%,
+      rgba(10, 14, 19, 0.14) 100%
     );
   z-index: 1;
 }
@@ -268,13 +268,14 @@ nav a:hover {
 .hero-gif h1 {
   font-size: clamp(68px, 11.5vw, 152px);
   color: #FFFFFF;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
 }
 
 .hero-gif p {
   max-width: 40ch;
   font-size: 20px;
-  color: #DCE2E8;
+  color: #F0F3F6;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
   margin: 0;
 }
 
@@ -628,80 +629,76 @@ h2 {
 .horario-clases-box {
   background: var(--bg);
   border: 1px solid var(--line);
-  padding: 18px 20px;
+  padding: 16px;
   margin-bottom: 18px;
 }
 
-.dias-selector {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
+/* Cuadrícula completa L-V en escritorio */
+.semana-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
 }
 
-.dia-btn {
-  background: transparent;
-  border: 1px solid var(--line);
-  color: var(--ink);
-  padding: 7px 14px;
-  font: 600 15px/1 'Barlow Condensed', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  cursor: pointer;
-  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
-}
-
-.dia-btn:hover {
-  border-color: var(--ink);
-}
-
-.dia-btn.active {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
-}
-
-.dia-panel {
+.dia-col {
+  background: var(--surface);
+  border-top: 3px solid var(--ink);
+  padding: 12px;
   display: flex;
   flex-direction: column;
+  gap: 10px;
 }
 
-.sesion-fila {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 11px 0;
+.dia-col-head {
+  font: 800 18px/1.1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
 }
 
-.sesion-fila:last-child {
+.dia-col-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sesion-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.sesion-item:last-child {
+  padding-bottom: 0;
   border-bottom: none;
 }
 
 .sesion-hora {
-  font: 700 16px/1.2 'Barlow Condensed', sans-serif;
-  letter-spacing: .04em;
-  color: var(--steel);
-  white-space: nowrap;
+  font: 700 13.5px/1.2 'Barlow Condensed', sans-serif;
+  letter-spacing: .03em;
+  color: var(--muted);
+}
+
+/* Selector por día en móvil (oculto en escritorio) */
+.dias-selector,
+.dia-panel {
+  display: none;
 }
 
 .clase-tag {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  font: 600 14.5px/1.15 'Barlow Condensed', sans-serif;
+  width: fit-content;
+  padding: 4px 9px;
+  font: 600 14px/1.15 'Barlow Condensed', sans-serif;
   text-transform: uppercase;
   letter-spacing: .03em;
   border-left: 3px solid currentColor;
-  background: var(--surface);
+  background: var(--bg);
   white-space: nowrap;
-}
-
-.clase-tag small {
-  font-size: 12px;
-  opacity: .85;
 }
 
 .tag-funcional { color: #2F5D8A; }
@@ -792,9 +789,9 @@ h2 {
   inset: 0;
   background: linear-gradient(
     100deg,
-    rgba(16, 22, 29, 0.93) 0%,
-    rgba(16, 22, 29, 0.86) 55%,
-    rgba(16, 22, 29, 0.78) 100%
+    rgba(16, 22, 29, 0.92) 0%,
+    rgba(16, 22, 29, 0.84) 55%,
+    rgba(16, 22, 29, 0.74) 100%
   );
   z-index: 1;
 }
@@ -1393,8 +1390,38 @@ footer .wrap {
     font-size: 15px;
   }
 
+  /* En móvil: título arriba con degradado oscuro y logo central del GIF libre abajo */
   .hero-gif {
-    background-position: center 80%;
+    align-items: flex-start;
+    min-height: calc(84svh - 60px);
+    padding: 24px 0 36px;
+    background-size: cover;
+    background-position: center 58%;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(10, 14, 19, 0.94) 0%,
+        rgba(10, 14, 19, 0.84) 44%,
+        rgba(10, 14, 19, 0.14) 64%,
+        rgba(10, 14, 19, 0.28) 100%
+      );
+  }
+
+  .hero-content {
+    gap: 12px;
+  }
+
+  .hero-gif h1 {
+    font-size: clamp(54px, 14.5vw, 84px);
+    line-height: .94;
+  }
+
+  .hero-gif p {
+    font-size: 16.5px;
+    max-width: 32ch;
   }
 
   .tabla-horario-gym {
@@ -1487,31 +1514,64 @@ footer .wrap {
     min-height: 155px;
   }
 
-  .horario-clases-box {
-    padding: 14px;
+  /* En móvil: pestañas por día (empieza en Lunes) y filas juntas sin hueco raro */
+  .semana-grid {
+    display: none;
   }
 
   .dias-selector {
+    display: flex;
+    flex-wrap: wrap;
     gap: 6px;
+    margin-bottom: 12px;
   }
 
   .dia-btn {
-    padding: 6px 10px;
-    font-size: 13.5px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 6px 11px;
+    font: 600 14px/1 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    cursor: pointer;
+  }
+
+  .dia-btn.active {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+  }
+
+  .dia-panel {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    padding: 6px 12px;
+    border-top: 2px solid var(--ink);
   }
 
   .sesion-fila {
-    gap: 10px;
-    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .sesion-hora {
-    font-size: 14.5px;
+  .sesion-fila:last-child {
+    border-bottom: none;
+  }
+
+  .sesion-fila .sesion-hora {
+    font-size: 14px;
+    min-width: 88px;
   }
 
   .clase-tag {
     padding: 4px 8px;
-    font-size: 13px;
+    font-size: 13.5px;
   }
 
   .clases-info-grid {

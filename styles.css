@@ -128,7 +128,7 @@ header .wrap {
 nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
   font-weight: 500;
   font-size: 16px;
   white-space: nowrap;
@@ -418,27 +418,6 @@ h2 {
   letter-spacing: .02em;
 }
 
-.foto-horario-clases {
-  min-height: auto;
-  width: 100%;
-  background: var(--bg);
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-}
-
-.foto-horario-clases img {
-  position: static;
-  width: 100%;
-  height: auto;
-  max-height: 520px;
-  object-fit: contain;
-}
-
-.foto-horario-clases:hover img {
-  transform: none;
-}
-
 /* MOSAICO */
 .mosaico {
   display: grid;
@@ -456,6 +435,60 @@ h2 {
 .m3 { grid-column: span 2; grid-row: span 1; }
 .m4 { grid-column: span 2; grid-row: span 2; }
 .m5 { grid-column: span 4; grid-row: span 2; }
+
+/* BOOTY ZONE DENTRO DE LA SALA */
+.booty-zone {
+  margin-top: 32px;
+  padding: 24px;
+  background: var(--bg);
+  border-left: 4px solid #d9468f;
+}
+
+.booty-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 28px;
+  margin-bottom: 18px;
+}
+
+.booty-badge {
+  display: inline-block;
+  font: 800 12px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  background: rgba(217, 70, 143, 0.16);
+  color: #d9468f;
+  margin-bottom: 6px;
+}
+
+.booty-head h3 {
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+.booty-head p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 54ch;
+  font-size: 15.5px;
+}
+
+.booty-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  grid-auto-rows: 175px;
+  gap: 12px;
+}
+
+.booty-grid .foto {
+  min-height: 0;
+}
+
+.booty-grid .b-main {
+  grid-row: span 2;
+}
 
 /* GALERÍA EXTRA DESPLEGABLE */
 .mas-fotos {
@@ -541,26 +574,328 @@ h2 {
   color: var(--ink);
 }
 
-.destacado-kick {
-  margin-top: 24px;
-  padding: 22px;
-  border-left: 4px solid var(--accent);
+.clases-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 24px;
+}
+
+.horario-clases-box {
   background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 18px;
+  margin-bottom: 26px;
 }
 
-.destacado-kick h3 {
-  font-size: clamp(26px, 3vw, 34px);
-  margin-bottom: 10px;
+.dias-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
-.destacado-kick p {
-  margin: 0 0 18px;
+.dia-pill {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 6px 13px;
+  font: 600 14px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.dia-pill:hover {
+  border-color: var(--accent);
+}
+
+.dia-pill.active {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.tabla-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabla-clases {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  min-width: 620px;
+}
+
+.tabla-clases th {
+  text-align: left;
+  padding: 10px 10px;
+  font: 800 16px/1.1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  border-bottom: 2px solid var(--ink);
   color: var(--ink);
 }
 
-.subtitulo-tabla {
-  font-size: clamp(28px, 3.5vw, 38px);
-  margin-bottom: 16px;
+.tabla-clases td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+.tabla-clases td:last-child {
+  text-align: left;
+  font-weight: 500;
+}
+
+.tabla-clases .hora-col {
+  font: 700 15px/1.2 'Barlow Condensed', sans-serif;
+  letter-spacing: .03em;
+  color: var(--steel);
+  white-space: nowrap;
+  width: 120px;
+}
+
+.tabla-clases .vacia {
+  color: var(--muted);
+  opacity: .55;
+}
+
+.clase-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font: 600 14px/1.15 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  border-left: 3px solid currentColor;
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.clase-tag small {
+  font-size: 12px;
+  opacity: .85;
+}
+
+.tag-funcional { color: #2F5D8A; }
+.tag-fitness { color: #1E7E6C; }
+.tag-ciclo { color: #B87A14; }
+.tag-fullbody { color: #9E3B5A; }
+
+:root[data-theme="dark"] .tag-funcional { color: #6FA3D2; }
+:root[data-theme="dark"] .tag-fitness { color: #4FD1B5; }
+:root[data-theme="dark"] .tag-ciclo { color: #F2C14E; }
+:root[data-theme="dark"] .tag-fullbody { color: #F07AA0; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tag-funcional { color: #6FA3D2; }
+  :root:not([data-theme="light"]) .tag-fitness { color: #4FD1B5; }
+  :root:not([data-theme="light"]) .tag-ciclo { color: #F2C14E; }
+  :root:not([data-theme="light"]) .tag-fullbody { color: #F07AA0; }
+}
+
+/* Cuando se filtra un día concreto, se compacta la tabla sin scroll horizontal */
+.tabla-clases.filtered {
+  min-width: 0;
+}
+
+.tabla-clases.filtered [data-col] {
+  display: none;
+}
+
+.tabla-clases.filtered [data-col].col-show {
+  display: table-cell;
+}
+
+.tabla-clases.filtered tbody tr.row-empty {
+  display: none;
+}
+
+/* Tarjetas explicativas de las 4 clases */
+.clases-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.clase-info-card {
+  background: var(--bg);
+  padding: 20px;
+  border-top: 3px solid var(--line);
+}
+
+.clase-info-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.clase-info-top h3 {
+  font-size: 26px;
+}
+
+.clase-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.dot-funcional { background: #2F5D8A; }
+.dot-fitness { background: #1E7E6C; }
+.dot-ciclo { background: #F2C14E; }
+.dot-fullbody { background: #9E3B5A; }
+
+.clase-info-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* SECCIÓN KICKBOXING · JOSON THE BOXER */
+.kick-section {
+  position: relative;
+  background-color: #10161D;
+  background-image: url('img/imagenFondoBoxeo.webp');
+  background-size: cover;
+  background-position: center;
+  color: #EEF0EC;
+  overflow: hidden;
+}
+
+.kick-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(16, 22, 29, 0.93) 0%,
+    rgba(16, 22, 29, 0.86) 55%,
+    rgba(16, 22, 29, 0.78) 100%
+  );
+  z-index: 1;
+}
+
+.kick-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.kick-section h2 {
+  color: #FFFFFF;
+}
+
+.kick-texto {
+  margin: 0 0 16px;
+  color: #DCE2E8;
+  max-width: 54ch;
+}
+
+.kick-prueba-box {
+  margin: 22px 0;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 4px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kick-prueba-box strong {
+  font: 800 22px/1.1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: var(--accent);
+}
+
+.kick-prueba-box span {
+  font-size: 15px;
+  color: #EEF0EC;
+}
+
+.kick-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kick-btn-sec {
+  border-color: #EEF0EC;
+  color: #EEF0EC;
+}
+
+.kick-btn-sec:hover {
+  background: #EEF0EC;
+  color: #10161D;
+  border-color: #EEF0EC;
+}
+
+.kick-galeria {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.kick-cartel,
+.kick-trofeos {
+  min-height: 360px;
+  background-color: #0b0f14;
+}
+
+.kick-cartel img {
+  object-fit: contain;
+  background: #000000;
+}
+
+/* SECCIÓN TIENDA */
+.tienda-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.tienda-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.tienda-foto {
+  height: 240px;
+  min-height: 240px;
+}
+
+.tienda-info {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tienda-info small {
+  font: 700 13px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--steel);
+}
+
+.tienda-info h3 {
+  font-size: 26px;
+}
+
+.tienda-info p {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: var(--muted);
 }
 
 .valores-grid {
@@ -972,6 +1307,21 @@ footer .wrap {
   .valor-card h3 {
     flex: 0 0 36%;
   }
+
+  .booty-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 165px;
+  }
+
+  .booty-grid .b-main {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .clases-info-grid,
+  .tienda-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* MEDIA QUERIES: MÓVIL (<= 700px) */
@@ -1048,6 +1398,32 @@ footer .wrap {
     grid-row: span 1;
   }
 
+  .booty-zone {
+    padding: 16px;
+  }
+
+  .booty-grid {
+    grid-auto-rows: 140px;
+  }
+
+  .horario-clases-box {
+    padding: 14px;
+  }
+
+  .clases-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kick-cartel,
+  .kick-trofeos {
+    min-height: 270px;
+  }
+
+  .tienda-foto {
+    height: 195px;
+    min-height: 195px;
+  }
+
   .cookie-inner {
     flex-direction: column;
     align-items: flex-start;
@@ -1062,6 +1438,8 @@ footer .wrap {
     font-size: 15px;
   }
 
+  .kick-galeria,
+  .tienda-grid,
   .contacto-fotos {
     grid-template-columns: 1fr;
   }

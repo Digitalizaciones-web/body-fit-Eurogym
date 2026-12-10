@@ -248,7 +248,7 @@
     </div>
   </section>
 
-  <!-- SECCIÓN CLASES DIRIGIDAS Y HORARIO POR DÍA -->
+  <!-- SECCIÓN CLASES DIRIGIDAS -->
   <section id="clases" class="alt">
     <div class="wrap">
       <div class="clases-intro reveal">
@@ -259,6 +259,7 @@
       </div>
 
       <div class="horario-clases-box reveal">
+        <!-- Selector por día en móvil (empieza en Lunes) -->
         <div class="dias-selector" role="tablist" aria-label="Seleccionar día de clases dirigidas">
           <button type="button" class="dia-btn active" data-dia="lunes" role="tab" aria-selected="true">Lunes</button>
           <button type="button" class="dia-btn" data-dia="martes" role="tab" aria-selected="false">Martes</button>
@@ -266,8 +267,108 @@
           <button type="button" class="dia-btn" data-dia="jueves" role="tab" aria-selected="false">Jueves</button>
           <button type="button" class="dia-btn" data-dia="viernes" role="tab" aria-selected="false">Viernes</button>
         </div>
-
         <div class="dia-panel" id="panel-dia-clases"></div>
+
+        <!-- Cuadrícula completa de lunes a viernes en escritorio -->
+        <div class="semana-grid">
+          <div class="dia-col">
+            <div class="dia-col-head">Lunes</div>
+            <div class="dia-col-body">
+              <div class="sesion-item">
+                <span class="sesion-hora">09:30 – 10:30</span>
+                <span class="clase-tag tag-funcional">Entrenamiento funcional</span>
+              </div>
+              <div class="sesion-item">
+                <span class="sesion-hora">14:00 – 15:00</span>
+                <span class="clase-tag tag-funcional">Entrenamiento funcional</span>
+              </div>
+              <div class="sesion-item">
+                <span class="sesion-hora">20:00 – 21:30</span>
+                <span class="clase-tag tag-fullbody">Full body</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dia-col">
+            <div class="dia-col-head">Martes</div>
+            <div class="dia-col-body">
+              <div class="sesion-item">
+                <span class="sesion-hora">08:30 – 09:30</span>
+                <span class="clase-tag tag-fitness">Fitness class</span>
+              </div>
+              <div class="sesion-item">
+                <span class="sesion-hora">09:30 – 10:30</span>
+                <span class="clase-tag tag-ciclo">Ciclo Indoor</span>
+              </div>
+              <div class="sesion-item">
+                <span class="sesion-hora">14:00 – 15:00</span>
+                <span class="clase-tag tag-ciclo">Ciclo Indoor</span>
+              </div>
+              <div class="sesion-item">
+                <span class="sesion-hora">19:30 – 20:30</span>
+                <span class="clase-tag tag-fitness">Fitness class</span>
+              </div>
+              <div class="sesion-item">
+                <span class="sesion-hora">20:00 – 21:30</span>
+                <span class="clase-tag tag-ciclo">Ciclo Indoor</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dia-col">
+            <div class="dia-col-head">Miércoles</div>
+            <div class="dia-col-body">
+              <div class="sesion-item">
+                <span class="sesion-hora">09:30 – 10:30</span>
+                <span class="clase-tag tag-funcional">Entrenamiento funcional</span>
+              </div>
+              <div class="sesion-item">
+                <span class="sesion-hora">14:00 – 15:00</span>
+                <span class="clase-tag tag-funcional">Entrenamiento funcional</span>
+              </div>
+              <div class="sesion-item">
+                <span class="sesion-hora">20:00 – 21:30</span>
+                <span class="clase-tag tag-fullbody">Full body</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dia-col">
+            <div class="dia-col-head">Jueves</div>
+            <div class="dia-col-body">
+              <div class="sesion-item">
+                <span class="sesion-hora">08:30 – 09:30</span>
+                <span class="clase-tag tag-fitness">Fitness class</span>
+              </div>
+              <div class="sesion-item">
+                <span class="sesion-hora">09:30 – 10:30</span>
+                <span class="clase-tag tag-ciclo">Ciclo Indoor</span>
+              </div>
+              <div class="sesion-item">
+                <span class="sesion-hora">14:00 – 15:00</span>
+                <span class="clase-tag tag-funcional">Entrenamiento funcional</span>
+              </div>
+              <div class="sesion-item">
+                <span class="sesion-hora">19:30 – 20:30</span>
+                <span class="clase-tag tag-fitness">Fitness class</span>
+              </div>
+              <div class="sesion-item">
+                <span class="sesion-hora">20:00 – 21:30</span>
+                <span class="clase-tag tag-ciclo">Ciclo Indoor</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dia-col">
+            <div class="dia-col-head">Viernes</div>
+            <div class="dia-col-body">
+              <div class="sesion-item">
+                <span class="sesion-hora">09:30 – 10:30</span>
+                <span class="clase-tag tag-funcional">Entrenamiento funcional</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Explicación de las 4 clases dirigidas -->
@@ -553,31 +654,31 @@
     if (window.innerWidth > 900) closeMenu();
   });
 
-  // 3. Selector de horario de clases dirigidas por día (empieza en Lunes)
+  // 3. Selector de horario de clases dirigidas por día en móvil (empieza en Lunes)
   const clasesPorDia = {
     lunes: [
       { hora: '09:30 – 10:30', nombre: 'Entrenamiento funcional', tipo: 'funcional' },
       { hora: '14:00 – 15:00', nombre: 'Entrenamiento funcional', tipo: 'funcional' },
-      { hora: '20:00 – 21:30', nombre: 'Full body', detalle: '20:00', tipo: 'fullbody' }
+      { hora: '20:00 – 21:30', nombre: 'Full body', tipo: 'fullbody' }
     ],
     martes: [
       { hora: '08:30 – 09:30', nombre: 'Fitness class', tipo: 'fitness' },
       { hora: '09:30 – 10:30', nombre: 'Ciclo Indoor', tipo: 'ciclo' },
       { hora: '14:00 – 15:00', nombre: 'Ciclo Indoor', tipo: 'ciclo' },
-      { hora: '19:30 – 20:30', nombre: 'Fitness class', detalle: '19:30', tipo: 'fitness' },
-      { hora: '20:00 – 21:30', nombre: 'Ciclo Indoor', detalle: '20:30', tipo: 'ciclo' }
+      { hora: '19:30 – 20:30', nombre: 'Fitness class', tipo: 'fitness' },
+      { hora: '20:00 – 21:30', nombre: 'Ciclo Indoor', tipo: 'ciclo' }
     ],
     miercoles: [
       { hora: '09:30 – 10:30', nombre: 'Entrenamiento funcional', tipo: 'funcional' },
       { hora: '14:00 – 15:00', nombre: 'Entrenamiento funcional', tipo: 'funcional' },
-      { hora: '20:00 – 21:30', nombre: 'Full body', detalle: '20:00', tipo: 'fullbody' }
+      { hora: '20:00 – 21:30', nombre: 'Full body', tipo: 'fullbody' }
     ],
     jueves: [
       { hora: '08:30 – 09:30', nombre: 'Fitness class', tipo: 'fitness' },
       { hora: '09:30 – 10:30', nombre: 'Ciclo Indoor', tipo: 'ciclo' },
       { hora: '14:00 – 15:00', nombre: 'Entrenamiento funcional', tipo: 'funcional' },
-      { hora: '19:30 – 20:30', nombre: 'Fitness class', detalle: '19:30', tipo: 'fitness' },
-      { hora: '20:00 – 21:30', nombre: 'Ciclo Indoor', detalle: '20:30', tipo: 'ciclo' }
+      { hora: '19:30 – 20:30', nombre: 'Fitness class', tipo: 'fitness' },
+      { hora: '20:00 – 21:30', nombre: 'Ciclo Indoor', tipo: 'ciclo' }
     ],
     viernes: [
       { hora: '09:30 – 10:30', nombre: 'Entrenamiento funcional', tipo: 'funcional' }
@@ -592,7 +693,7 @@
     panelDiaClases.innerHTML = lista.map(item => `
       <div class="sesion-fila">
         <span class="sesion-hora">${item.hora}</span>
-        <span class="clase-tag tag-${item.tipo}">${item.nombre}${item.detalle ? ` <small>${item.detalle}</small>` : ''}</span>
+        <span class="clase-tag tag-${item.tipo}">${item.nombre}</span>
       </div>
     `).join('');
   }

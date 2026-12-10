@@ -23,6 +23,8 @@
       <a href="#sala">La sala</a>
       <a href="#actividades">Actividades</a>
       <a href="#clases">Clases</a>
+      <a href="#kickboxing">Kickboxing</a>
+      <a href="#tienda">Tienda</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="header-acciones">
@@ -127,6 +129,40 @@
         </figure>
       </div>
 
+      <!-- BLOQUE BOOTY ZONE (ZONA ESPECÍFICA DE GLÚTEO Y TREN INFERIOR) -->
+      <div class="booty-zone reveal">
+        <div class="booty-head">
+          <div>
+            <span class="booty-badge">ZONA ESPECÍFICA</span>
+            <h3>Booty Zone</h3>
+          </div>
+          <p>Espacio equipado con máquinas específicas de glúteo, hip thrust, discos olímpicos y mancuernas dedicadas para entrenar tren inferior con comodidad.</p>
+        </div>
+
+        <div class="booty-grid">
+          <figure class="foto b-main">
+            <img src="img/pesasDesdeAbajoBooty.png" alt="Discos olímpicos rosas Bodytone y plataforma en la Booty Zone" loading="lazy">
+            <figcaption>Hip thrust &amp; discos olímpicos</figcaption>
+          </figure>
+          <figure class="foto">
+            <img src="img/pesasMaquinaBooty.png" alt="Máquina específica de glúteo con discos en Booty Zone" loading="lazy">
+            <figcaption>Máquinas de glúteo</figcaption>
+          </figure>
+          <figure class="foto">
+            <img src="img/pesasBootyColocadas.jpeg" alt="Mancuernas rosas organizadas en la Booty Zone" loading="lazy">
+            <figcaption>Mancuernas dedicadas</figcaption>
+          </figure>
+          <figure class="foto">
+            <img src="img/maquinasBootyizq.jpeg" alt="Vista lateral izquierda de las máquinas de la Booty Zone" loading="lazy">
+            <figcaption>Área izquierda</figcaption>
+          </figure>
+          <figure class="foto">
+            <img src="img/maquinasBootydrch.jpeg" alt="Vista lateral derecha de las máquinas de la Booty Zone" loading="lazy">
+            <figcaption>Área derecha</figcaption>
+          </figure>
+        </div>
+      </div>
+
       <!-- Galería adicional con el resto de zonas y equipamiento -->
       <details class="mas-fotos">
         <summary class="btn">Ver más zonas y equipamiento (+8 fotos)</summary>
@@ -189,25 +225,215 @@
     </div>
   </section>
 
-  <!-- SECCIÓN CLASES DIRIGIDAS Y HORARIO DE CLASES -->
+  <!-- SECCIÓN CLASES DIRIGIDAS Y HORARIO EN TABLA VISUAL -->
   <section id="clases" class="alt">
-    <div class="wrap dos">
-      <div class="reveal">
-        <span class="eyebrow">ACTIVIDADES EN GRUPO</span>
-        <h2 style="margin-top: 14px;">Clases dirigidas</h2>
-        <p class="texto-bloque">En nuestra sala de actividades organizamos sesiones variadas durante la semana para que entrenes en grupo, te motives y trabajes fuerza, resistencia y agilidad a cualquier nivel.</p>
-        <div class="destacado-kick">
-          <h3>Kickboxing · 2 días de prueba gratis</h3>
-          <p>¿Te apetece probar kickboxing? Ven a entrenar con nosotros y disfruta de <strong>2 días de prueba totalmente gratis</strong> para conocer la dinámica de la clase, el grupo y al entrenador antes de decidirte.</p>
-          <a class="btn p" href="https://www.facebook.com/profile.php?id=100044012871485&sk=photos" target="_blank" rel="noopener">Reservar prueba de Kickboxing</a>
+    <div class="wrap">
+      <div class="clases-intro reveal">
+        <div>
+          <span class="eyebrow">ACTIVIDADES EN GRUPO</span>
+          <h2 style="margin-top: 14px; margin-bottom: 14px;">Clases dirigidas</h2>
+        </div>
+        <p class="texto-bloque">Sesiones guiadas de lunes a viernes para todos los niveles. Reserva tu plaza cómodamente desde la app <strong>Ufit365</strong> o en recepción.</p>
+      </div>
+
+      <!-- Filtro rápido de días para móvil + Tabla visual -->
+      <div class="horario-clases-box reveal">
+        <div class="dias-filtro" role="tablist" aria-label="Filtrar horario por día">
+          <button type="button" class="dia-pill active" data-dia="all">Todos</button>
+          <button type="button" class="dia-pill" data-dia="1">Lunes</button>
+          <button type="button" class="dia-pill" data-dia="2">Martes</button>
+          <button type="button" class="dia-pill" data-dia="3">Miércoles</button>
+          <button type="button" class="dia-pill" data-dia="4">Jueves</button>
+          <button type="button" class="dia-pill" data-dia="5">Viernes</button>
+        </div>
+
+        <div class="tabla-scroll">
+          <table class="tabla-clases" id="tabla-horario-clases">
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th data-col="1">Lunes</th>
+                <th data-col="2">Martes</th>
+                <th data-col="3">Miércoles</th>
+                <th data-col="4">Jueves</th>
+                <th data-col="5">Viernes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="hora-col">08:30 – 09:30</td>
+                <td data-col="1" class="vacia">—</td>
+                <td data-col="2"><span class="clase-tag tag-fitness">Fitness Class</span></td>
+                <td data-col="3" class="vacia">—</td>
+                <td data-col="4"><span class="clase-tag tag-fitness">Fitness Class</span></td>
+                <td data-col="5" class="vacia">—</td>
+              </tr>
+              <tr>
+                <td class="hora-col">09:30 – 10:30</td>
+                <td data-col="1"><span class="clase-tag tag-funcional">Entreno Funcional</span></td>
+                <td data-col="2"><span class="clase-tag tag-ciclo">Ciclo Indoor</span></td>
+                <td data-col="3"><span class="clase-tag tag-funcional">Entreno Funcional</span></td>
+                <td data-col="4"><span class="clase-tag tag-ciclo">Ciclo Indoor</span></td>
+                <td data-col="5"><span class="clase-tag tag-funcional">Entreno Funcional</span></td>
+              </tr>
+              <tr>
+                <td class="hora-col">14:00 – 15:00</td>
+                <td data-col="1"><span class="clase-tag tag-funcional">Entreno Funcional</span></td>
+                <td data-col="2"><span class="clase-tag tag-ciclo">Ciclo Indoor</span></td>
+                <td data-col="3"><span class="clase-tag tag-funcional">Entreno Funcional</span></td>
+                <td data-col="4"><span class="clase-tag tag-funcional">Entreno Funcional</span></td>
+                <td data-col="5" class="vacia">—</td>
+              </tr>
+              <tr>
+                <td class="hora-col">19:30 – 20:30</td>
+                <td data-col="1" class="vacia">—</td>
+                <td data-col="2"><span class="clase-tag tag-fitness">Fitness Class <small>19:30</small></span></td>
+                <td data-col="3" class="vacia">—</td>
+                <td data-col="4"><span class="clase-tag tag-fitness">Fitness Class <small>19:30</small></span></td>
+                <td data-col="5" class="vacia">—</td>
+              </tr>
+              <tr>
+                <td class="hora-col">20:00 – 21:30</td>
+                <td data-col="1"><span class="clase-tag tag-fullbody">Full Body <small>20:00</small></span></td>
+                <td data-col="2"><span class="clase-tag tag-ciclo">Ciclo Indoor <small>20:30</small></span></td>
+                <td data-col="3"><span class="clase-tag tag-fullbody">Full Body <small>20:00</small></span></td>
+                <td data-col="4"><span class="clase-tag tag-ciclo">Ciclo Indoor <small>20:30</small></span></td>
+                <td data-col="5" class="vacia">—</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <div class="reveal">
-        <h3 class="subtitulo-tabla">Horario de clases</h3>
-        <figure class="foto foto-horario-clases">
-          <img src="img/horarioClases.jpeg" alt="Horario de clases dirigidas de Body-Fit Eurogym" loading="lazy">
-        </figure>
+      <!-- Explicación clara de las 4 clases dirigidas -->
+      <div class="clases-info-grid reveal">
+        <article class="clase-info-card">
+          <div class="clase-info-top">
+            <span class="clase-dot dot-funcional"></span>
+            <h3>Entreno Funcional</h3>
+          </div>
+          <p>Circuitos dinámicos con peso corporal, kettlebells, TRX y material funcional para ganar fuerza útil, agilidad, coordinación y resistencia.</p>
+        </article>
+
+        <article class="clase-info-card">
+          <div class="clase-info-top">
+            <span class="clase-dot dot-fitness"></span>
+            <h3>Fitness Class</h3>
+          </div>
+          <p>Sesión amena de tonificación general, trabajo cardiovascular y movilidad articular pensada para activar todo el cuerpo a cualquier nivel.</p>
+        </article>
+
+        <article class="clase-info-card">
+          <div class="clase-info-top">
+            <span class="clase-dot dot-ciclo"></span>
+            <h3>Ciclo Indoor</h3>
+          </div>
+          <p>Entrenamiento cardiovascular sobre bicicleta estática al ritmo de la música, combinando subidas, sprints y recuperación para quemar calorías y fortalecer piernas.</p>
+        </article>
+
+        <article class="clase-info-card">
+          <div class="clase-info-top">
+            <span class="clase-dot dot-fullbody"></span>
+            <h3>Full Body</h3>
+          </div>
+          <p>Trabajo integral de todos los grupos musculares en una misma sesión, equilibrando fuerza, resistencia muscular y core.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN APARTE: KICKBOXING · JOSON THE BOXER -->
+  <section id="kickboxing" class="kick-section">
+    <div class="kick-overlay"></div>
+    <div class="wrap kick-wrap">
+      <div class="dos">
+        <div class="reveal">
+          <span class="eyebrow">CLUB OFICIAL EN EUROGYM</span>
+          <h2 style="margin-top: 14px; margin-bottom: 18px;">Kickboxing<br>Joson The Boxer</h2>
+          <p class="kick-texto">Entrena kickboxing en nuestras instalaciones con <strong>Joson The Boxer</strong>, el <strong>único club de Avilés y Corvera reconocido por la Federación Asturiana y Española</strong> para la enseñanza oficial de kickboxing.</p>
+          <p class="kick-texto">Tanto si quieres ponerte en forma desde cero como si buscas perfeccionar tu técnica, tendrás acceso a <strong>exámenes oficiales de grados, arbitraje y competiciones federadas</strong> en un ambiente serio, cercano y motivador.</p>
+
+          <div class="kick-prueba-box">
+            <strong>2 días de prueba totalmente gratis</strong>
+            <span>Ven a probar una clase sin compromiso y conoce al grupo y al entrenador antes de apuntarte.</span>
+          </div>
+
+          <div class="kick-acciones">
+            <a class="btn p" href="tel:+34610212834">Reservar prueba · 610 21 28 34</a>
+            <a class="btn kick-btn-sec" href="https://www.instagram.com/josontheboxer/" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn kick-btn-sec" href="https://www.facebook.com/JosonTheBoxer/?locale=es_ES" target="_blank" rel="noopener">Facebook</a>
+          </div>
+        </div>
+
+        <div class="kick-galeria reveal">
+          <figure class="foto kick-cartel">
+            <img src="img/josonEnseñanza.png" alt="Cartel oficial Joson The Boxer Kickboxing reconocido por Federación Asturiana, FEKM y WAKO" loading="lazy">
+            <figcaption>Club reconocido · FEKM / WAKO</figcaption>
+          </figure>
+          <figure class="foto kick-trofeos">
+            <img src="img/trofeos.jpeg" alt="Vitrina de trofeos y campeonatos conseguidos en el club" loading="lazy">
+            <figcaption>Vitrina de trofeos y campeonatos</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN TIENDA (ROPA Y SUPLEMENTACIÓN) -->
+  <section id="tienda" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">EQUÍPATE EN EL GYM</span>
+          <h2 style="margin-top: 14px;">Tienda Eurogym</h2>
+        </div>
+        <p class="texto-bloque">Pregunta en <strong>recepción</strong> por tallas disponibles, sabores y asesoramiento sobre suplementación deportiva.</p>
+      </div>
+
+      <div class="tienda-grid reveal">
+        <article class="tienda-card">
+          <figure class="foto tienda-foto">
+            <img src="img/sudaderas.png" alt="Sudaderas oficiales Body-Fit Eurogym en azul y rojo" loading="lazy">
+          </figure>
+          <div class="tienda-info">
+            <small>Ropa oficial</small>
+            <h3>Sudaderas Eurogym</h3>
+            <p>Sudaderas con capucha y el logotipo oficial de Body-Fit Eurogym en varios colores.</p>
+          </div>
+        </article>
+
+        <article class="tienda-card">
+          <figure class="foto tienda-foto">
+            <img src="img/pantalones.png" alt="Pantalones deportivos largos con el logo de Body-Fit Eurogym" loading="lazy">
+          </figure>
+          <div class="tienda-info">
+            <small>Ropa oficial</small>
+            <h3>Pantalones deportivos</h3>
+            <p>Pantalones largos cómodos para entrenar o vestir a diario en gris, azul marino y negro.</p>
+          </div>
+        </article>
+
+        <article class="tienda-card">
+          <figure class="foto tienda-foto">
+            <img src="img/suplement.png" alt="Suplementación deportiva: creatina, harina de avena, pre-entrenos y shakers" loading="lazy">
+          </figure>
+          <div class="tienda-info">
+            <small>Nutrición deportiva</small>
+            <h3>Creatina, avena y extras</h3>
+            <p>Creatina monohidrato, harina de avena con proteína, citrulina, vitaminas y shakers.</p>
+          </div>
+        </article>
+
+        <article class="tienda-card">
+          <figure class="foto tienda-foto">
+            <img src="img/suplement2.png" alt="Botes de proteína Whey Isolate de varios sabores" loading="lazy">
+          </figure>
+          <div class="tienda-info">
+            <small>Proteínas</small>
+            <h3>Whey Isolate</h3>
+            <p>Proteína aislada de alta pureza en distintos sabores para apoyar tu recuperación muscular.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -462,7 +688,35 @@
     if (e.target === legalModal) legalModal.close();
   });
 
-  // 5. Animación suave de aparición al hacer scroll
+  // 5. Filtro compacto de días en la tabla de clases
+  const diaPills = Array.from(document.querySelectorAll('.dia-pill'));
+  const tablaClases = document.getElementById('tabla-horario-clases');
+
+  if (diaPills.length && tablaClases) {
+    diaPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const dia = pill.dataset.dia;
+        diaPills.forEach(p => p.classList.toggle('active', p === pill));
+
+        if (dia === 'all') {
+          tablaClases.classList.remove('filtered');
+          tablaClases.querySelectorAll('[data-col]').forEach(cell => cell.classList.remove('col-show'));
+          tablaClases.querySelectorAll('tbody tr').forEach(tr => tr.classList.remove('row-empty'));
+        } else {
+          tablaClases.classList.add('filtered');
+          tablaClases.querySelectorAll('[data-col]').forEach(cell => {
+            cell.classList.toggle('col-show', cell.dataset.col === dia);
+          });
+          tablaClases.querySelectorAll('tbody tr').forEach(tr => {
+            const activeCell = tr.querySelector(`td[data-col="${dia}"]`);
+            tr.classList.toggle('row-empty', activeCell && activeCell.classList.contains('vacia'));
+          });
+        }
+      });
+    });
+  }
+
+  // 6. Animación suave de aparición al hacer scroll
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
